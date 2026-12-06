@@ -515,7 +515,7 @@ select option{background:#161412}
   <div class="info">
    <span id="dealer"></span><span id="designer"></span>
    <h2 id="cth">Visit the showroom or send us your floor plan</h2>
-   <p class="lede" id="ctl">We'll reply with a layout idea and a rough estimate.</p>
+   <p class="lede" id="ctl">We reply with a layout idea and a rough estimate.</p>
    <dl>
     <div><dt>Showroom</dt><dd>B-27-1, Jalan C180/1, Dataran C180,<br>43200 Cheras, Selangor</dd><dd style="margin-top:6px;font-size:15px"><a href="https://www.google.com/maps/search/?api=1&amp;query=B-27-1%2C+Jalan+C180%2F1%2C+Dataran+C180%2C+43200+Cheras%2C+Selangor" style="color:var(--brass)">Get directions on Google Maps</a></dd></div>
     <div><dt>WhatsApp and phone</dt><dd><a href="https://wa.me/60102429969" data-soc="wa" style="text-decoration:none">+60 10-242 9969</a></dd></div>
@@ -731,7 +731,7 @@ const T=["Kitchen","Wardrobe","TV / feature wall","Vanity","Shoe cabinet","Stora
 document.getElementById('types').insertAdjacentHTML('beforeend',T.map((t,i)=>`<label for="t${i}"><input type="checkbox" id="t${i}" value="${t}"${i===0?' checked':''}>${t}</label>`).join(''));
 
 let msg='',mode='c';
-const MODES={c:{h:'Visit the showroom or send us your floor plan',l:'We'll reply with a layout idea and a rough estimate.',m:'Tell us about your space',p:'L-shaped wet and dry kitchen, about 12 ft, want handleless doors and a tall pantry.'},
+const MODES={c:{h:'Visit the showroom or send us your floor plan',l:'We reply with a layout idea and a rough estimate.',m:'Tell us about your space',p:'L-shaped wet and dry kitchen, about 12 ft, want handleless doors and a tall pantry.'},
  d:{h:'Become a Bamcoal dealer',l:'Sell Bamcoal cabinets in your area. Tell us about your business.',m:'Anything else we should know?',p:'We have a showroom in Skudai and supply about 20 contractors.'},
  g:{h:'Designer collaboration',l:'Bring Bamcoal into your projects. We will arrange samples and a meeting.',m:'Tell us about an upcoming project',p:'Condo fit-out in Mont Kiara, kitchen and wardrobes, starting March.'}};
 function setMode(m){mode=m;const M=MODES[m];document.getElementById('cth').textContent=M.h;document.getElementById('ctl').textContent=M.l;document.getElementById('msl').textContent=M.m;document.getElementById('ms').placeholder=M.p;
