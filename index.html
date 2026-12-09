@@ -507,6 +507,7 @@ select option{background:#161412}
 .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--brass)}
 #out{display:none;border-left:3px solid var(--brass);padding:14px 16px;background:var(--bg);white-space:pre-wrap;font-size:15px}
 #out.on{display:block}
+.ok{border-left:3px solid var(--brass);padding:16px 18px;background:var(--bg)}.ok h3{margin:0 0 6px;font-size:18px}.ok p{margin:0 0 12px}
 .acts2{display:flex;gap:10px;flex-wrap:wrap}
 [hidden]{display:none!important}
 </style>
@@ -544,11 +545,12 @@ select option{background:#161412}
    </div>
    <label for="ms"><span id="msl">Tell us about your space</span><textarea id="ms" placeholder="L-shaped wet and dry kitchen, about 12 ft, want handleless doors and a tall pantry."></textarea></label>
    <input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-   <div class="acts2"><button class="btn" type="submit">Prepare my enquiry</button></div>
+   <div class="acts2"><button class="btn" type="submit" id="sub">Send enquiry</button></div>
    <p class="note" id="saved" role="status"></p>
    <p class="note" id="err" role="status"></p>
    <div id="out" aria-live="polite"></div>
    <div class="acts2" id="send" hidden><a class="btn" id="wa" href="#">Send on WhatsApp</a><button class="btn ghost" type="button" id="cp">Copy message</button></div>
+   <div id="ok" class="ok" hidden tabindex="-1"><h3>Enquiry received</h3><p id="okt"></p><div class="acts2"><a class="btn ghost" id="wa2" href="#">Chat with us on WhatsApp now</a><button class="btn ghost" type="button" id="again">Send another enquiry</button></div></div>
   </form>
  </div>
 </section>
@@ -753,22 +755,19 @@ const LEADS_URL='https://qzemmyznimpgyneqgzlf.supabase.co/rest/v1/leads';
 const LEADS_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF6ZW1teXpuaW1wZ3luZXFnemxmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0NDY4MDAsImV4cCI6MjExMjAyMjgwMH0.VTzZQXMk0rc97lPHM3SEaEgLR-_F53tEA2-fVP6qCqo';
 let lastLead='';
 async function saveLead(v,ty){
- const saved=document.getElementById('saved');
- if(document.getElementById('hp').value)return;
+ if(document.getElementById('hp').value)return true;
  const kind={c:'consultation',d:'dealer',g:'designer'}[mode];
  const row={kind,name:v('nm').slice(0,120),phone:v('ph').slice(0,30),message:v('ms').slice(0,2000)||null};
  if(mode==='c')Object.assign(row,{planning:ty.slice(0,300),property:v('pr'),budget:v('bd')});
  else if(mode==='d')Object.assign(row,{company:v('cmp').slice(0,160),area:v('ar').slice(0,120)||null,business:v('bt')});
  else Object.assign(row,{company:v('cmp').slice(0,160),portfolio:v('pf').slice(0,300)||null,projects:v('pt')});
  const sig=JSON.stringify(row);
- if(sig===lastLead){saved.textContent='Received. Send it on WhatsApp too for a faster reply.';return}
- saved.textContent='Sending to our team…';
+ if(sig===lastLead)return true;
  try{
   const r=await fetch(LEADS_URL,{method:'POST',headers:{'apikey':LEADS_KEY,'Authorization':'Bearer '+LEADS_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:sig});
   if(!r.ok)throw new Error(r.status);
-  lastLead=sig;
-  saved.textContent='Received. Our team will contact you. Send it on WhatsApp too for a faster reply.';
- }catch(x){saved.textContent='Please send it on WhatsApp below so we get your enquiry.'}
+  lastLead=sig;return true;
+ }catch(x){return false}
 }
 f.addEventListener('submit',e=>{
  e.preventDefault();
@@ -781,9 +780,16 @@ f.addEventListener('submit',e=>{
  else if(mode==='d')msg=`Hello Bamcoal, I am interested in becoming a dealer.\nName: ${v('nm')}\nPhone: ${v('ph')}\nCompany: ${v('cmp')}\nArea: ${v('ar')||'-'}\nBusiness: ${v('bt')}`;
  else msg=`Hello Bamcoal, I would like to discuss a designer collaboration.\nName: ${v('nm')}\nPhone: ${v('ph')}\nFirm: ${v('cmp')}\nPortfolio: ${v('pf')||'-'}\nProjects: ${v('pt')}`;
  if(v('ms'))msg+=`\nDetails: ${v('ms')}`;
- out.textContent=msg;out.classList.add('on');send.hidden=false;
- saveLead(v,ty);
- document.getElementById('wa').href='https://wa.me/'+digits(cfg.social.wa)+'?text='+encodeURIComponent(msg);
+ const waHref='https://wa.me/'+digits(cfg.social.wa)+'?text='+encodeURIComponent(msg);
+ document.getElementById('wa').href=waHref;document.getElementById('wa2').href=waHref;
+ const sub=document.getElementById('sub'),saved=document.getElementById('saved');
+ sub.disabled=true;sub.textContent='Sending…';saved.textContent='';out.classList.remove('on');send.hidden=true;
+ saveLead(v,ty).then(ok=>{
+  sub.disabled=false;sub.textContent='Send enquiry';
+  if(ok){document.getElementById('okt').textContent=`Thank you, ${v('nm')}. Our team will contact you at ${v('ph')} soon.`;
+   document.getElementById('ok').hidden=false;document.getElementById('ok').focus();
+   f.querySelectorAll('label,fieldset,.tabs,#sub').forEach(el=>el.closest('.acts2')?el.closest('.acts2').hidden=true:el.hidden=true)}
+  else{saved.textContent='We could not send it from here. Please send it on WhatsApp instead:';out.textContent=msg;out.classList.add('on');send.hidden=false}});
  try{localStorage.setItem('bam-enq',JSON.stringify({nm:v('nm'),ph:v('ph'),pr:v('pr'),bd:v('bd'),ms:v('ms')}))}catch(e){}
 });
 (async()=>{
@@ -849,6 +855,8 @@ apply();
  vm.querySelector('.x').onclick=close;vm.addEventListener('click',e=>{if(e.target===vm)close()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&vm.classList.contains('on'))close()});}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cn]');if(!b)return;const el=document.getElementById(b.dataset.cn);el.scrollBy({left:+b.dataset.d*el.clientWidth*.8,behavior:'smooth'})});
+document.getElementById('again').addEventListener('click',()=>{document.getElementById('ok').hidden=true;document.getElementById('ms').value='';lastLead='';
+ f.querySelectorAll('label,fieldset,.tabs,.acts2').forEach(el=>{if(el.id!=='send')el.hidden=false});setMode(mode)});
 document.getElementById('cp').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(msg);e.target.textContent='Copied'}catch(x){e.target.textContent='Select the text above to copy'}});
 }
 </script>
