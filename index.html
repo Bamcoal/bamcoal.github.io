@@ -772,6 +772,7 @@ f.addEventListener('submit',e=>{
  e.preventDefault();
  const v=k=>document.getElementById(k).value.trim();
  if(!v('nm')||!v('ph')){err.textContent='Please add your name and phone number so we can reach you.';return}
+ const pd=v('ph').replace(/\D/g,'');if(pd.length<8||pd.length>15){err.textContent='Please check your phone number, e.g. 012-345 6789.';document.getElementById('ph').focus();return}
  if(mode!=='c'&&!v('cmp')){err.textContent='Please add your company name.';return}
  err.textContent='';
  const ty=[...f.querySelectorAll('#types input:checked')].map(i=>i.value).join(', ')||'Not decided';
