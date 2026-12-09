@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://bamcoal.my/sitemap.xml
+Sitemap: https://ahlun1994-alantee.github.io/bamcoal-website/sitemap.xml
