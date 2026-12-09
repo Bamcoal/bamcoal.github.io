@@ -543,7 +543,9 @@ select option{background:#161412}
     <label for="bd">Budget range<select id="bd"><option>Not sure yet</option><option>Below RM 10,000</option><option>RM 10,000 to 25,000</option><option>RM 25,000 to 50,000</option><option>Above RM 50,000</option></select></label>
    </div>
    <label for="ms"><span id="msl">Tell us about your space</span><textarea id="ms" placeholder="L-shaped wet and dry kitchen, about 12 ft, want handleless doors and a tall pantry."></textarea></label>
+   <input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
    <div class="acts2"><button class="btn" type="submit">Prepare my enquiry</button></div>
+   <p class="note" id="saved" role="status"></p>
    <p class="note" id="err" role="status"></p>
    <div id="out" aria-live="polite"></div>
    <div class="acts2" id="send" hidden><a class="btn" id="wa" href="#">Send on WhatsApp</a><button class="btn ghost" type="button" id="cp">Copy message</button></div>
@@ -737,7 +739,7 @@ const MODES={c:{h:'Visit the showroom or send us your floor plan',l:'We reply wi
 function setMode(m){mode=m;const M=MODES[m];document.getElementById('cth').textContent=M.h;document.getElementById('ctl').textContent=M.l;document.getElementById('msl').textContent=M.m;document.getElementById('ms').placeholder=M.p;
  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.mode===m));
  document.querySelectorAll('#f [data-m]').forEach(el=>el.hidden=!el.dataset.m.split(' ').includes(m));
- document.getElementById('out').classList.remove('on');document.getElementById('send').hidden=true;document.getElementById('err').textContent=''}
+ document.getElementById('out').classList.remove('on');document.getElementById('send').hidden=true;document.getElementById('err').textContent='';document.getElementById('saved').textContent=''}
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
 const hashMode=()=>{const h=location.hash;if(h==='#dealer')setMode('d');else if(h==='#designer')setMode('g');else if(h==='#contact')setMode('c')};
 window.addEventListener('hashchange',hashMode);
@@ -745,6 +747,29 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
 setMode('c');hashMode();
 const f=document.getElementById('f'),out=document.getElementById('out'),err=document.getElementById('err'),send=document.getElementById('send');
 try{const s=JSON.parse(localStorage.getItem('bam-enq')||'{}');['nm','ph','pr','bd','ms'].forEach(k=>{if(s[k])document.getElementById(k).value=s[k]})}catch(e){}
+// Website enquiries are also saved to the Bamcoal office (Sales -> Website leads).
+// The public key can only ADD an enquiry; it cannot read any.
+const LEADS_URL='https://qzemmyznimpgyneqgzlf.supabase.co/rest/v1/leads';
+const LEADS_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF6ZW1teXpuaW1wZ3luZXFnemxmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0NDY4MDAsImV4cCI6MjExMjAyMjgwMH0.VTzZQXMk0rc97lPHM3SEaEgLR-_F53tEA2-fVP6qCqo';
+let lastLead='';
+async function saveLead(v,ty){
+ const saved=document.getElementById('saved');
+ if(document.getElementById('hp').value)return;
+ const kind={c:'consultation',d:'dealer',g:'designer'}[mode];
+ const row={kind,name:v('nm').slice(0,120),phone:v('ph').slice(0,30),message:v('ms').slice(0,2000)||null};
+ if(mode==='c')Object.assign(row,{planning:ty.slice(0,300),property:v('pr'),budget:v('bd')});
+ else if(mode==='d')Object.assign(row,{company:v('cmp').slice(0,160),area:v('ar').slice(0,120)||null,business:v('bt')});
+ else Object.assign(row,{company:v('cmp').slice(0,160),portfolio:v('pf').slice(0,300)||null,projects:v('pt')});
+ const sig=JSON.stringify(row);
+ if(sig===lastLead){saved.textContent='Received. Send it on WhatsApp too for a faster reply.';return}
+ saved.textContent='Sending to our team…';
+ try{
+  const r=await fetch(LEADS_URL,{method:'POST',headers:{'apikey':LEADS_KEY,'Authorization':'Bearer '+LEADS_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:sig});
+  if(!r.ok)throw new Error(r.status);
+  lastLead=sig;
+  saved.textContent='Received. Our team will contact you. Send it on WhatsApp too for a faster reply.';
+ }catch(x){saved.textContent='Please send it on WhatsApp below so we get your enquiry.'}
+}
 f.addEventListener('submit',e=>{
  e.preventDefault();
  const v=k=>document.getElementById(k).value.trim();
@@ -757,6 +782,7 @@ f.addEventListener('submit',e=>{
  else msg=`Hello Bamcoal, I would like to discuss a designer collaboration.\nName: ${v('nm')}\nPhone: ${v('ph')}\nFirm: ${v('cmp')}\nPortfolio: ${v('pf')||'-'}\nProjects: ${v('pt')}`;
  if(v('ms'))msg+=`\nDetails: ${v('ms')}`;
  out.textContent=msg;out.classList.add('on');send.hidden=false;
+ saveLead(v,ty);
  document.getElementById('wa').href='https://wa.me/'+digits(cfg.social.wa)+'?text='+encodeURIComponent(msg);
  try{localStorage.setItem('bam-enq',JSON.stringify({nm:v('nm'),ph:v('ph'),pr:v('pr'),bd:v('bd'),ms:v('ms')}))}catch(e){}
 });
