@@ -53,10 +53,6 @@ p{margin:0}a{color:inherit}
 .ph{position:relative;overflow:hidden;background:var(--stone)}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
 .ph.has img{display:block}.ph.has>svg,.ph.has>i{visibility:hidden}
-.ed{display:none;position:absolute;left:10px;bottom:10px;gap:6px;flex-wrap:wrap;z-index:2}
-body.edit .ed{display:flex}
-.ed button,.ed label{font:700 13px Montserrat,sans-serif;background:#fff;color:#1e1915;border:1px solid #1e1915;min-height:36px;padding:0 12px;cursor:pointer;display:inline-flex;align-items:center}
-.ed input{display:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -133,8 +129,8 @@ body.edit .ed{display:flex}
    <div class="acts"><a class="btn" href="#contact">Book a consultation</a><a class="btn ghost" href="#collections">See collections</a></div>
   </div>
   <div class="stage" id="stage" role="img" aria-label="Bamcoal TV feature wall with lit wood display niches, fluted base and floating cabinet, shown from the front and from an angle">
-   <img id="sv0" src="hero-front.jpg" alt="" width="1600" height="1212" fetchpriority="high">
-   <img id="sv1" src="hero-angle.jpg" alt="" width="1600" height="1212" style="opacity:0">
+   <img id="sv0" src="hero-front.jpg" alt="Bamcoal TV feature wall with built-in cabinets and an 85-inch TV, front view" width="1600" height="1212" fetchpriority="high">
+   <img id="sv1" src="hero-angle.jpg" alt="The same Bamcoal TV feature wall seen from an angle" width="1600" height="1212" style="opacity:0">
    <div class="sbar"><span>TV feature wall by Bamcoal. Drag to turn</span><button type="button" data-v="0" aria-pressed="true">Front</button><button type="button" data-v="1" aria-pressed="false">Angle</button></div>
   </div>
  </div>
@@ -343,13 +339,8 @@ body.edit .ed{display:flex}
 .pj figcaption{padding:16px 18px 20px;display:grid;gap:4px}
 .pj figcaption b{font:600 16px/1.3 Montserrat,sans-serif}
 .pj figcaption span{color:var(--mute);font-size:14px}
-.del{position:absolute;top:10px;right:10px;display:none;font:700 13px Montserrat,sans-serif;background:#fff;color:#1e1915;border:0;min-height:36px;padding:0 12px;cursor:pointer}
-body.edit .del{display:inline-flex;align-items:center}
 .empty{grid-column:1/-1;border:1px dashed var(--line);padding:clamp(28px,5vw,56px);display:grid;justify-items:center;gap:14px;text-align:center;color:var(--mute)}
 .empty svg{width:64px;height:64px;color:var(--brass)}
-.adder{display:none;margin-top:24px;background:var(--panel);border:1px solid var(--brass);padding:20px;gap:14px}
-body.edit .adder{display:grid}
-.adder b{font-size:15px}
 </style>
 <section class="band" id="projects">
  <div class="wrap">
@@ -358,16 +349,6 @@ body.edit .adder{display:grid}
   <h3 class="more">More of our work</h3>
   <div class="pj" id="pj"><!--pre--><figure><button type="button" class="pjo" data-lb="0" aria-label="View Study with backlit mirror"><img src="img/pj-1.jpg" alt="Study with backlit mirror" loading="lazy" width="1400" height="1050"></button><figcaption><b>Study with backlit mirror</b><span>Study</span></figcaption></figure><figure><button type="button" class="pjo" data-lb="1" aria-label="View Long kitchen with marble backsplash"><img src="img/pj-2.jpg" alt="Long kitchen with marble backsplash" loading="lazy" width="1400" height="1050"></button><figcaption><b>Long kitchen with marble backsplash</b><span>Kitchen</span></figcaption></figure><figure><button type="button" class="pjo" data-lb="2" aria-label="View Bedroom wardrobe and dressing table"><img src="img/pj-10.jpg" alt="Bedroom wardrobe and dressing table" loading="lazy" width="1400" height="1050"></button><figcaption><b>Bedroom wardrobe and dressing table</b><span>Bedroom</span></figcaption></figure><figure><button type="button" class="pjo" data-lb="3" aria-label="View Grey pantry kitchen"><img src="img/pj-3.jpg" alt="Grey pantry kitchen" loading="lazy" width="1400" height="1050"></button><figcaption><b>Grey pantry kitchen</b><span>Kitchen</span></figcaption></figure><figure><button type="button" class="pjo" data-lb="4" aria-label="View Living room display cabinet"><img src="img/pj-4.jpg" alt="Living room display cabinet" loading="lazy" width="1400" height="1050"></button><figcaption><b>Living room display cabinet</b><span>Living room</span></figcaption></figure><figure><button type="button" class="pjo" data-lb="5" aria-label="View Floating vanity"><img src="img/pj-6.jpg" alt="Floating vanity" loading="lazy" width="1400" height="1050"></button><figcaption><b>Floating vanity</b><span>Bathroom</span></figcaption></figure><figure><button type="button" class="pjo" data-lb="6" aria-label="View Study desk with display cabinets"><img src="img/pj-7.jpg" alt="Study desk with display cabinets" loading="lazy" width="1400" height="1050"></button><figcaption><b>Study desk with display cabinets</b><span>Study</span></figcaption></figure><figure><button type="button" class="pjo" data-lb="7" aria-label="View L-shaped kitchen"><img src="img/pj-5.jpg" alt="L-shaped kitchen" loading="lazy" width="1400" height="1050"></button><figcaption><b>L-shaped kitchen</b><span>Kitchen</span></figcaption></figure><figure><button type="button" class="pjo" data-lb="8" aria-label="View Glass display cabinet"><img src="img/pj-8.jpg" alt="Glass display cabinet" loading="lazy" width="1400" height="1050"></button><figcaption><b>Glass display cabinet</b><span>Display</span></figcaption></figure><figure><button type="button" class="pjo" data-lb="9" aria-label="View Feature shelving wall"><img src="img/pj-9.jpg" alt="Feature shelving wall" loading="lazy" width="1400" height="1050"></button><figcaption><b>Feature shelving wall</b><span>Living room</span></figcaption></figure><figure><button type="button" class="pjo" data-lb="10" aria-label="View Floating shoe cabinet"><img src="img/pj-11.jpg" alt="Floating shoe cabinet" loading="lazy" width="1400" height="1050"></button><figcaption><b>Floating shoe cabinet</b><span>Shoe cabinet</span></figcaption></figure><figure><button type="button" class="pjo" data-lb="11" aria-label="View Floating TV console"><img src="img/pj-12.jpg" alt="Floating TV console" loading="lazy" width="1400" height="1050"></button><figcaption><b>Floating TV console</b><span>TV wall</span></figcaption></figure><!--/pre--></div>
   <div class="cnav"><button type="button" data-cn="pj" data-d="-1" aria-label="Previous photos">‹</button><button type="button" data-cn="pj" data-d="1" aria-label="More photos">›</button></div>
-  <form class="adder" id="addp" novalidate>
-   <b>Add a project</b>
-   <div class="row3">
-    <label for="pfile">Photo<input id="pfile" type="file" accept="image/jpeg,image/png,image/webp"></label>
-    <label for="ptitle">Project name<input id="ptitle" placeholder="Wet and dry kitchen"></label>
-    <label for="ploc">Location<input id="ploc" placeholder="Cheras, Selangor"></label>
-    <label for="ptype">Type<select id="ptype"><option>Kitchen</option><option>Wardrobe</option><option>TV and feature wall</option><option>Vanity</option><option>Whole house</option><option>Commercial</option></select></label>
-   </div>
-   <div class="acts2"><button class="btn" type="submit">Add project</button><span class="note" id="pmsg" role="status"></span></div>
-  </form>
  </div>
 </section>
 
@@ -392,7 +373,6 @@ body.edit .adder{display:grid}
 @media(max-width:860px){.co{grid-template-columns:minmax(0,1fr)}}
 .co article{display:grid;gap:18px;align-content:start}
 .txt p{margin:0 0 14px;color:var(--mute);font-size:17px;max-width:62ch}
-body.edit [data-txt]{outline:1px dashed var(--brass);outline-offset:8px;min-height:80px}
 #milestones{grid-column:1/-1}
 .slogan{margin:8px 0 0;padding:22px 0 0 24px;border-left:2px solid var(--brass);display:grid;gap:10px}
 .slogan span{font:500 clamp(28px,3.6vw,40px)/1.25 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);letter-spacing:.04em}
@@ -449,16 +429,7 @@ body.edit [data-txt]{outline:1px dashed var(--brass);outline-offset:8px;min-heig
 <section class="band" id="milestones">
  <div class="wrap">
   <h2 style="margin-bottom:28px">Milestones</h2>
-  <ol class="tl" id="tl"><!--pre--><li><b>2023</b><span>Opened the Bamcoal showroom</span><button type="button" class="del" data-dm="0">Delete</button></li><li><b>2024</b><span>Set up Bamcoal's own factory, equipped with CNC machining and PUR ABS edge banding</span><a class="fbr" href="https://www.facebook.com/reel/663169489912662" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.6-.6z" fill="currentColor"></path></svg><span><b>Watch the reel</b><small>Inside the Bamcoal factory, on Facebook</small></span><i aria-hidden="true">↗</i></a><button type="button" class="del" data-dm="1">Delete</button></li><li><b>2025</b><span>Began a collaboration with Tan Boon Heong, former world No. 1 Malaysian men's doubles badminton player</span><a class="fbr" href="https://www.facebook.com/reel/27735813162711868" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.6-.6z" fill="currentColor"></path></svg><span><b>Watch the reel</b><small>Bamcoal × Tan Boon Heong, on Facebook</small></span><i aria-hidden="true">↗</i></a><button type="button" class="del" data-dm="2">Delete</button></li><li><b>2026</b><span>Exhibited at ARCHIDEX 2026, the first all-MITEC edition</span><a class="fbr" href="https://www.facebook.com/reel/27762785330057612" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.6-.6z" fill="currentColor"></path></svg><span><b>Watch the reel</b><small>Our ARCHIDEX 2026 booth, on Facebook</small></span><i aria-hidden="true">↗</i></a><button type="button" class="vth" data-vid="0"><img src="video/aigc.jpg" alt="" loading="lazy" width="960" height="540"><i aria-hidden="true"></i><em>Panel tests: water, fire, termites <small>0:25</small></em></button><button type="button" class="del" data-dm="3">Delete</button></li><!--/pre--></ol>
-   <form class="adder" id="addm" novalidate>
-    <b>Add a milestone</b>
-    <div class="row3">
-     <label for="my">Year<input id="my" inputmode="numeric" placeholder="2018"></label>
-     <label for="mt" style="grid-column:span 2">What happened<input id="mt" placeholder="Opened our Cheras showroom"></label>
-    </div>
-    <div class="acts2"><button class="btn" type="submit">Add milestone</button><span class="note" id="mmsg" role="status"></span></div>
-    <p class="note">While editing, click the About us and Brand story text to rewrite it. It saves when you click away.</p>
-   </form>
+  <ol class="tl" id="tl"><!--pre--><li><b>2023</b><span>Opened the Bamcoal showroom</span></li><li><b>2024</b><span>Set up Bamcoal's own factory, equipped with CNC machining and PUR ABS edge banding</span><a class="fbr" href="https://www.facebook.com/reel/663169489912662" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.6-.6z" fill="currentColor"></path></svg><span><b>Watch the reel</b><small>Inside the Bamcoal factory, on Facebook</small></span><i aria-hidden="true">↗</i></a></li><li><b>2025</b><span>Began a collaboration with Tan Boon Heong, former world No. 1 Malaysian men's doubles badminton player</span><a class="fbr" href="https://www.facebook.com/reel/27735813162711868" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.6-.6z" fill="currentColor"></path></svg><span><b>Watch the reel</b><small>Bamcoal × Tan Boon Heong, on Facebook</small></span><i aria-hidden="true">↗</i></a></li><li><b>2026</b><span>Exhibited at ARCHIDEX 2026, the first all-MITEC edition</span><a class="fbr" href="https://www.facebook.com/reel/27762785330057612" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.6-.6z" fill="currentColor"></path></svg><span><b>Watch the reel</b><small>Our ARCHIDEX 2026 booth, on Facebook</small></span><i aria-hidden="true">↗</i></a><button type="button" class="vth" data-vid="0"><img src="video/aigc.jpg" alt="" loading="lazy" width="960" height="540"><i aria-hidden="true"></i><em>Panel tests: water, fire, termites <small>0:25</small></em></button></li><!--/pre--></ol>
  </div>
 </section>
 
@@ -559,12 +530,6 @@ footer{background:#090807;border-top:1px solid var(--line);color:#d9cbbb;font-si
 footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px}
 footer b{display:block;color:#f6efe6;font:600 21px Montserrat,sans-serif;margin-bottom:6px}
 footer a{display:block;text-decoration:none;padding:3px 0}footer a:hover{color:#fff}
-#edbtn{margin-left:12px;background:none;border:1px solid #ffffff55;color:#f6efe6;font:500 13px Montserrat,sans-serif;min-height:36px;padding:0 12px;cursor:pointer}
-#edl{max-width:1240px;margin:20px auto 0;display:grid;gap:14px;border:1px solid #ffffff33;padding:20px}
-#edl[hidden]{display:none}
-#edl b{color:#f6efe6}
-.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-#edl input{background:#2a1c12;color:#f6efe6;border-color:#ffffff44}
 .fwa{position:fixed;right:18px;bottom:18px;z-index:20;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 6px 18px #0004}
 .fwa svg{width:28px;height:28px}
 footer .legal{max-width:1240px;margin:36px auto 0;border-top:1px solid #ffffff22;padding-top:18px}
@@ -576,17 +541,7 @@ footer .legal{max-width:1240px;margin:36px auto 0;border-top:1px solid #ffffff22
   <div><b>Follow us</b><div class="socs" style="margin-top:6px"><a class="so" data-soc="fb" href="https://www.facebook.com/profile.php?id=61553388485913" aria-label="Bamcoal on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.6-.6z" fill="currentColor"/></svg></a><a class="so" data-soc="ig" href="https://www.instagram.com/bamcoal_my/" aria-label="Bamcoal on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a><a class="so" data-soc="wa" href="https://wa.me/60102429969" aria-label="Chat with Bamcoal on WhatsApp Business"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.6 7.6c.3-.6.6-.6 1-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .5-.1.7l-.6.7c-.1.2-.2.4 0 .6.8 1.4 1.9 2.4 3.3 3.1.2.1.4.1.6-.1l.8-1c.2-.2.4-.3.7-.2l1.8.9c.3.1.5.3.5.5 0 .6-.3 1.5-1 2-.8.5-1.8.7-3.4 0-2.5-1-4.3-3.4-4.9-4.4-.6-1-.9-2-.9-2.8 0-.9.3-1.4.6-1.8z" fill="currentColor"/></svg></a></div><p style="margin-top:10px">Facebook, Instagram and WhatsApp Business</p></div>
   <div><b>Talk to us</b><a href="#contact">Book a consultation</a><a href="#dealer">Be a dealer</a><a href="#designer">Designer collaboration</a></div>
  </div>
- <p class="legal">© 2026 TYL Distributors Sdn Bhd. All rights reserved. <button type="button" id="edbtn" hidden>Edit photos and links</button></p>
- <form id="edl" hidden>
-  <b>Social links</b>
-  <div class="row3">
-   <label for="sfb">Facebook page link<input id="sfb" placeholder="https://www.facebook.com/bamcoal"></label>
-   <label for="sig">Instagram link<input id="sig" placeholder="https://www.instagram.com/bamcoal"></label>
-   <label for="swa">WhatsApp Business number<input id="swa" inputmode="tel" placeholder="60102429969"></label>
-  </div>
-  <div class="acts2"><button class="btn" type="submit" style="background:#f6efe6;color:#1e1915;border-color:#f6efe6">Save links</button><span id="edmsg" role="status"></span></div>
-  <p>While editing: every collection and material picture shows an Upload photo button, the Projects and Milestones sections show an Add form, and the About us and Brand story text can be rewritten. Changes are saved for everyone who opens this page.</p>
- </form>
+ <p class="legal">© 2026 TYL Distributors Sdn Bhd. All rights reserved.</p>
 </footer>
 <div id="vm" role="dialog" aria-modal="true" aria-label="Video"><video controls playsinline preload="none"></video><button type="button" class="x" aria-label="Close video">×</button></div>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Project photo"><img alt=""><div class="cap"></div><button type="button" class="x" aria-label="Close">×</button><button type="button" class="pv" aria-label="Previous">‹</button><button type="button" class="nx" aria-label="Next">›</button></div>
@@ -719,10 +674,10 @@ function renderPF(){document.getElementById('pf').innerHTML=PF.map((x,i)=>`<butt
 renderPF();
 function renderProjects(){const P=(cfg.projects||[]).filter(x=>okId(x.photo));
  LB=[...P.map(x=>({src:'/_blob/'+x.photo,t:x.title,m:[x.place,x.type].filter(Boolean).join(', ')})),...DPJ.map(d=>({src:`img/${d[0]}.jpg`,t:d[1],m:d[2]}))];
- document.getElementById('pj').innerHTML=LB.map((x,i)=>`<figure><button type="button" class="pjo" data-lb="${i}" aria-label="View ${esc(x.t)}"><img src="${esc(x.src)}" alt="${esc(x.t)}" loading="lazy" width="1400" height="1050"></button><figcaption><b>${esc(x.t)}</b><span>${esc(x.m)}</span></figcaption>${i<P.length?`<button type="button" class="del" data-dp="${(cfg.projects||[]).indexOf(P[i])}">Delete</button>`:''}</figure>`).join('')}
+ document.getElementById('pj').innerHTML=LB.map((x,i)=>`<figure><button type="button" class="pjo" data-lb="${i}" aria-label="View ${esc(x.t)}"><img src="${esc(x.src)}" alt="${esc(x.t)}" loading="lazy" width="1400" height="1050"></button><figcaption><b>${esc(x.t)}</b><span>${esc(x.m)}</span></figcaption>${i<P.length?``:''}</figure>`).join('')}
 const VIDS=[["video/aigc.mp4","video/aigc.jpg","Panel tests: water, fire, termites","0:25"]];
 const REELS=[[/tan boon heong/i,"https://www.facebook.com/reel/27735813162711868","Bamcoal × Tan Boon Heong, on Facebook"],[/factory/i,"https://www.facebook.com/reel/663169489912662","Inside the Bamcoal factory, on Facebook"],[/archidex/i,"https://www.facebook.com/reel/27762785330057612","Our ARCHIDEX 2026 booth, on Facebook"]];
-function renderMilestones(){const M=[...(cfg.milestones||[])].map((m,i)=>({...m,i})).sort((a,b)=>String(a.y).localeCompare(String(b.y)));document.getElementById('tl').innerHTML=M.length?M.map(m=>`<li><b>${esc(m.y)}</b><span>${esc(m.t)}</span>${REELS.filter(r=>r[0].test(m.t)).map(r=>`<a class="fbr" href="${r[1]}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.6-.6z" fill="currentColor"/></svg><span><b>Watch the reel</b><small>${r[2]}</small></span><i aria-hidden="true">↗</i></a>`).join('')}${/archidex/i.test(m.t)?VIDS.map((v,j)=>`<button type="button" class="vth" data-vid="${j}"><img src="${v[1]}" alt="" loading="lazy" width="960" height="540"><i aria-hidden="true"></i><em>${v[2]} <small>${v[3]}</small></em></button>`).join(''):''}<button type="button" class="del" data-dm="${m.i}">Delete</button></li>`).join(''):'<li class="none">Our milestones will be added here soon.</li>'}
+function renderMilestones(){const M=[...(cfg.milestones||[])].map((m,i)=>({...m,i})).sort((a,b)=>String(a.y).localeCompare(String(b.y)));document.getElementById('tl').innerHTML=M.length?M.map(m=>`<li><b>${esc(m.y)}</b><span>${esc(m.t)}</span>${REELS.filter(r=>r[0].test(m.t)).map(r=>`<a class="fbr" href="${r[1]}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.6-.6z" fill="currentColor"/></svg><span><b>Watch the reel</b><small>${r[2]}</small></span><i aria-hidden="true">↗</i></a>`).join('')}${/archidex/i.test(m.t)?VIDS.map((v,j)=>`<button type="button" class="vth" data-vid="${j}"><img src="${v[1]}" alt="" loading="lazy" width="960" height="540"><i aria-hidden="true"></i><em>${v[2]} <small>${v[3]}</small></em></button>`).join(''):''}</li>`).join(''):'<li class="none">Our milestones will be added here soon.</li>'}
 const digits=x=>String(x||'').replace(/\D/g,'')||D.wa;
 const safe=(u,d)=>/^https:\/\//.test(String(u||''))?String(u):d;
 function apply(){
@@ -792,36 +747,6 @@ f.addEventListener('submit',e=>{
   else{saved.textContent='We could not send it from here. Please send it on WhatsApp instead:';out.textContent=msg;out.classList.add('on');send.hidden=false}});
  try{localStorage.setItem('bam-enq',JSON.stringify({nm:v('nm'),ph:v('ph'),pr:v('pr'),bd:v('bd'),ms:v('ms')}))}catch(e){}
 });
-(async()=>{
- if(!window.claude?.use)return;
- const [db,assets]=await Promise.all([window.claude.use('db'),window.claude.use('assets')]).catch(()=>[null,null]);
- const sfb=document.getElementById('sfb'),sig=document.getElementById('sig'),swa=document.getElementById('swa');
- if(!db)return;
- const ref=db.doc('site/config');
- ref.onSnapshot(sn=>{const d=sn.exists?sn.data():{};cfg={photos:{...(d.photos||{})},social:{...D,...(d.social||{})},projects:Array.isArray(d.projects)?d.projects:[],milestones:Array.isArray(d.milestones)?d.milestones:DM,text:{...(d.text||{})}};apply();if(!document.body.classList.contains('edit')){sfb.value=cfg.social.fb===D.fb?'':cfg.social.fb;sig.value=cfg.social.ig===D.ig?'':cfg.social.ig;swa.value=cfg.social.wa===D.wa?'':cfg.social.wa}},()=>{});
- if(!assets)return;
- let saving=Promise.resolve();
- const save=()=>(saving=saving.then(()=>ref.set({photos:cfg.photos,social:cfg.social,projects:cfg.projects,milestones:cfg.milestones,text:cfg.text})));
- const pmsg=document.getElementById('pmsg'),mmsg=document.getElementById('mmsg');
- document.getElementById('addp').addEventListener('submit',async e=>{e.preventDefault();const fi=document.getElementById('pfile').files[0],t=document.getElementById('ptitle').value.trim();
-  if(!fi||!t){pmsg.textContent='Add a photo and a project name.';return}
-  pmsg.textContent='Uploading';try{const r=await assets.upload(fi);cfg.projects=[{photo:r.id,title:t,place:document.getElementById('ploc').value.trim(),type:document.getElementById('ptype').value},...cfg.projects];apply();await save();pmsg.textContent='Added';e.target.reset()}catch(x){pmsg.textContent='Upload failed, try again'}});
- document.getElementById('addm').addEventListener('submit',async e=>{e.preventDefault();const y=document.getElementById('my').value.trim(),t=document.getElementById('mt').value.trim();
-  if(!y||!t){mmsg.textContent='Add a year and what happened.';return}
-  cfg.milestones=[...cfg.milestones,{y,t}];apply();try{await save();mmsg.textContent='Added';e.target.reset()}catch(x){mmsg.textContent='Could not save, try again'}});
- document.addEventListener('click',async e=>{const p=e.target.closest('[data-dp]'),m=e.target.closest('[data-dm]');
-  if(p){cfg.projects=cfg.projects.filter((_,i)=>i!==+p.dataset.dp);apply();try{await save()}catch(x){}}
-  if(m){cfg.milestones=cfg.milestones.filter((_,i)=>i!==+m.dataset.dm);apply();try{await save()}catch(x){}}});
- document.querySelectorAll('[data-txt]').forEach(el=>el.addEventListener('blur',async()=>{if(!document.body.classList.contains('edit'))return;const k=el.dataset.txt,t=el.innerText.trim();if(t&&t!==(cfg.text[k]||TX[k])){cfg.text[k]=t;try{await save()}catch(x){}}}));
- const eb=document.getElementById('edbtn'),edl=document.getElementById('edl'),msgEl=document.getElementById('edmsg');eb.hidden=false;
- document.querySelectorAll('.ph[data-k]').forEach(el=>{const k=el.dataset.k;el.insertAdjacentHTML('beforeend',`<div class="ed"><label>Upload photo<input type="file" accept="image/jpeg,image/png,image/webp"></label><button type="button">Remove</button></div>`);
-  const ed=el.querySelector('.ed');
-  ed.querySelector('input').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const lb=ed.querySelector('label');lb.firstChild.textContent='Uploading';try{const r=await assets.upload(f);cfg.photos[k]=r.id;apply();await save();lb.firstChild.textContent='Change photo'}catch(x){lb.firstChild.textContent='Upload failed, try again'}e.target.value=''});
-  ed.querySelector('button').addEventListener('click',async()=>{delete cfg.photos[k];apply();try{await save()}catch(x){}});
- });
- eb.addEventListener('click',()=>{const on=document.body.classList.toggle('edit');document.querySelectorAll('[data-txt]').forEach(el=>el.contentEditable=on?'true':'false');edl.hidden=!on;eb.textContent=on?'Done editing':'Edit photos and links';if(on)document.getElementById('collections').scrollIntoView()});
- edl.addEventListener('submit',async e=>{e.preventDefault();cfg.social={fb:safe(sfb.value.trim(),D.fb),ig:safe(sig.value.trim(),D.ig),wa:digits(swa.value)};apply();msgEl.textContent='Saving';try{await save();msgEl.textContent='Saved'}catch(x){msgEl.textContent='Could not save, try again'}});
-})();
 apply();
 {const nav=document.querySelector('.nav'),bg=document.getElementById('burger');
  const closeAll=()=>document.querySelectorAll('.dd.open').forEach(d=>{d.classList.remove('open');d.firstElementChild.setAttribute('aria-expanded','false')});
